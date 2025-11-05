@@ -1,0 +1,122 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 py-12 px-4">
+  <div class="max-w-5xl mx-auto">
+
+    <!-- Botón Nueva Tarea -->
+    <div class="flex justify-end mb-6">
+      <button 
+        (click)="nuevaTarea()"
+        class="group relative px-8 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 overflow-hidden">
+        <span class="relative z-10 flex items-center gap-2">
+          <span class="text-xl">+</span>
+          Nueva Tarea
+        </span>
+        <div class="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      </button>
+    </div>
+
+    <!-- Tabla con diseño premium -->
+    <div class="bg-white/80 backdrop-blur-sm rounded-3xl shadow-2xl border border-white/20 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead>
+            <tr class="bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-pink-500/10 border-b-2 border-indigo-200">
+              <th class="py-5 px-6 text-left text-sm font-bold text-gray-700 uppercase tracking-wide">
+                ID
+              </th>
+              <th class="py-5 px-6 text-left text-sm font-bold text-gray-700 uppercase tracking-wide">
+                Título
+              </th>
+              <th class="py-5 px-6 text-left text-sm font-bold text-gray-700 uppercase tracking-wide">
+                Descripción
+              </th>
+              <th class="py-5 px-6 text-left text-sm font-bold text-gray-700 uppercase tracking-wide">
+                Estado
+              </th>
+              <th class="py-5 px-6 text-center text-sm font-bold text-gray-700 uppercase tracking-wide">
+                Acciones
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr 
+              *ngFor="let tarea of tareas()"
+              class="border-b border-gray-100 hover:bg-gradient-to-r hover:from-indigo-50/50 hover:to-purple-50/50 transition-all duration-300 group">
+              <td class="py-5 px-6">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold text-sm shadow-md">
+                  {{ tarea.id }}
+                </span>
+              </td>
+              <td class="py-5 px-6">
+                <span [class]="tarea.completada ? 'text-base font-semibold text-gray-400 line-through' : 'text-base font-semibold text-gray-800'">
+                  {{ tarea.titulo }}
+                </span>
+              </td>
+              <td class="py-5 px-6">
+                <span [class]="tarea.completada ? 'text-sm text-gray-400' : 'text-sm text-gray-600'">
+                  {{ tarea.descripcion }}
+                </span>
+              </td>
+              <td class="py-5 px-6">
+                <span *ngIf="tarea.completada" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-green-400 to-emerald-500 text-white text-sm font-semibold shadow-md">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                  Completada
+                </span>
+                <span *ngIf="!tarea.completada" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-white text-sm font-semibold shadow-md">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                  </svg>
+                  Pendiente
+                </span>
+              </td>
+              <td class="py-5 px-6">
+                <div class="flex items-center justify-center gap-2">
+                  <button 
+                    (click)="toggleCompleta(tarea.id)"
+                    class="p-3 rounded-xl bg-blue-500 hover:bg-blue-600 text-white transform hover:scale-110 transition-all duration-200 shadow-md hover:shadow-lg"
+                    [title]="tarea.completada ? 'Marcar pendiente' : 'Completar'">
+                    <svg *ngIf="tarea.completada" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+                    </svg>
+                    <svg *ngIf="!tarea.completada" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </button>
+                  <button 
+                    (click)="editarTarea(tarea.id)"
+                    class="p-3 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white transform hover:scale-110 transition-all duration-200 shadow-md hover:shadow-lg"
+                    title="Editar">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                  </button>
+                  <button 
+                    (click)="eliminarTarea(tarea.id)"
+                    class="p-3 rounded-xl bg-red-500 hover:bg-red-600 text-white transform hover:scale-110 transition-all duration-200 shadow-md hover:shadow-lg"
+                    title="Eliminar">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="tareas().length === 0" class="text-center py-16">
+      <div class="inline-block p-6 rounded-full bg-gradient-to-br from-indigo-100 to-purple-100 mb-4">
+        <svg class="w-16 h-16 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      </div>
+      <p class="text-xl text-gray-500 font-medium">No hay tareas pendientes</p>
+      <p class="text-gray-400 mt-2">¡Crea tu primera tarea para comenzar!</p>
+    </div>
+
+  </div>
+</div>
